@@ -4,7 +4,7 @@ Berka 원본 CSV를 월별 현금흐름 예측용 parquet로 바꾸는 코드다
 
 ## 과제
 
-계좌(`entity_id` = `account_id`)마다, 이미 끝난 최근 12개월만 보고 다음 3개월의 총유입·총유출·순현금흐름을 맞춘다. 가처분소득·급여 예측이 아니다.
+계좌(`entity_id` = `account_id`)마다, 이미 끝난 최근 12개월만 보고 다음 3개월의 총유입·총유출·순현금흐름을 맞춘다.
 
 ```text
 python -m preprocessing.run
