@@ -1,0 +1,45 @@
+{
+  "copied_at": "2026-08-17T23:42:13",
+  "files": {
+    "account.csv": {
+      "bytes": 155356,
+      "sha256": "58d7f50abd72e9b1a5568346f74bb54cd71224ee1db9f09a27d7cac563f38cc6",
+      "data_rows_approx": 4500
+    },
+    "client.csv": {
+      "bytes": 94820,
+      "sha256": "e435c6b92d246f4f0dfd5e2827469d745c06238714c32b3ffb415eebe794e1a7",
+      "data_rows_approx": 5369
+    },
+    "disp.csv": {
+      "bytes": 129716,
+      "sha256": "ebd801f77b6d322e8ebc08e52f188e7c8fca539325f85f57f8c73434da9d32d8",
+      "data_rows_approx": 5369
+    },
+    "trans.csv": {
+      "bytes": 69406578,
+      "sha256": "75ab2f39df9d79d79c5c900de90ddd28248b689f214598ac9fa2ff0f574a70d2",
+      "data_rows_approx": 1056320
+    },
+    "loan.csv": {
+      "bytes": 27037,
+      "sha256": "68535f609a254aa7a3f03dd8e27dcb822b532df12a0d6046f0666b8dc0b8ae8e",
+      "data_rows_approx": 682
+    },
+    "card.csv": {
+      "bytes": 31588,
+      "sha256": "fc669bde6adf6457d87421c0bfb218e9c384a7032c6accd348d207a405e72109",
+      "data_rows_approx": 892
+    },
+    "order.csv": {
+      "bytes": 273800,
+      "sha256": "035930fa6acd2ca42a935e654b21e1bb260248f49b6dc6e7de6351b7c4d56d02",
+      "data_rows_approx": 6471
+    },
+    "district.csv": {
+      "bytes": 6574,
+      "sha256": "7f03cf3b9b82f0fdcc3abdf6cc716f145db8e9875c68e2d2e2f7151e9ecf4df3",
+      "data_rows_approx": 77
+    }
+  }
+}

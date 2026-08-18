@@ -1,0 +1,962 @@
+{
+  "started_at": "2026-08-17T23:42:13",
+  "output_files": [
+    [
+      "data/gold/account_month_base.parquet",
+      185326,
+      "89 cols"
+    ],
+    [
+      "data/gold/account_month_features.parquet",
+      185326,
+      "219 cols"
+    ],
+    [
+      "data/gold/forecast_windows.parquet",
+      122398,
+      "41 cols"
+    ],
+    [
+      "data/gold/targets.parquet",
+      122398,
+      "15 cols"
+    ],
+    [
+      "data/silver/transactions.parquet",
+      1056320,
+      "22 cols"
+    ],
+    [
+      "data/silver/account_owner.parquet",
+      4500,
+      "16 cols"
+    ],
+    [
+      "data/silver/loan_events.parquet",
+      682,
+      "9 cols"
+    ],
+    [
+      "data/silver/card_events.parquet",
+      892,
+      "7 cols"
+    ],
+    [
+      "data/views/naive/windows.parquet",
+      110915,
+      "55 cols"
+    ],
+    [
+      "data/views/xgboost/train.parquet",
+      42529,
+      "194 cols"
+    ],
+    [
+      "data/views/xgboost/val.parquet",
+      28419,
+      "194 cols"
+    ],
+    [
+      "data/views/xgboost/test.parquet",
+      39967,
+      "194 cols"
+    ],
+    [
+      "data/views/cnn_lstm/train/encoder_long.parquet",
+      510348,
+      "45 cols"
+    ],
+    [
+      "data/views/cnn_lstm/val/encoder_long.parquet",
+      341028,
+      "45 cols"
+    ],
+    [
+      "data/views/cnn_lstm/test/encoder_long.parquet",
+      479604,
+      "45 cols"
+    ]
+  ],
+  "raw_manifest": {
+    "copied_at": "2026-08-17T23:42:13",
+    "files": {
+      "account.csv": {
+        "bytes": 155356,
+        "sha256": "58d7f50abd72e9b1a5568346f74bb54cd71224ee1db9f09a27d7cac563f38cc6",
+        "data_rows_approx": 4500
+      },
+      "client.csv": {
+        "bytes": 94820,
+        "sha256": "e435c6b92d246f4f0dfd5e2827469d745c06238714c32b3ffb415eebe794e1a7",
+        "data_rows_approx": 5369
+      },
+      "disp.csv": {
+        "bytes": 129716,
+        "sha256": "ebd801f77b6d322e8ebc08e52f188e7c8fca539325f85f57f8c73434da9d32d8",
+        "data_rows_approx": 5369
+      },
+      "trans.csv": {
+        "bytes": 69406578,
+        "sha256": "75ab2f39df9d79d79c5c900de90ddd28248b689f214598ac9fa2ff0f574a70d2",
+        "data_rows_approx": 1056320
+      },
+      "loan.csv": {
+        "bytes": 27037,
+        "sha256": "68535f609a254aa7a3f03dd8e27dcb822b532df12a0d6046f0666b8dc0b8ae8e",
+        "data_rows_approx": 682
+      },
+      "card.csv": {
+        "bytes": 31588,
+        "sha256": "fc669bde6adf6457d87421c0bfb218e9c384a7032c6accd348d207a405e72109",
+        "data_rows_approx": 892
+      },
+      "order.csv": {
+        "bytes": 273800,
+        "sha256": "035930fa6acd2ca42a935e654b21e1bb260248f49b6dc6e7de6351b7c4d56d02",
+        "data_rows_approx": 6471
+      },
+      "district.csv": {
+        "bytes": 6574,
+        "sha256": "7f03cf3b9b82f0fdcc3abdf6cc716f145db8e9875c68e2d2e2f7151e9ecf4df3",
+        "data_rows_approx": 77
+      }
+    }
+  },
+  "category_counts": {
+    "CREDIT_CASH_DEPOSIT": 156743,
+    "CREDIT_INTEREST": 183114,
+    "CREDIT_PENSION": 30338,
+    "CREDIT_TRANSFER": 34888,
+    "DEBIT_BANK_FEE": 155832,
+    "DEBIT_CARD_CASH": 8036,
+    "DEBIT_CASH_WITHDRAWAL": 274675,
+    "DEBIT_HOUSEHOLD_SIPO": 118065,
+    "DEBIT_INSURANCE": 18500,
+    "DEBIT_LOAN_REPAYMENT": 13580,
+    "DEBIT_PENALTY_INTEREST": 1577,
+    "DEBIT_TRANSFER": 60972
+  },
+  "n_owner": 4500,
+  "boundary_windows": 11483,
+  "n_train_accounts": 2124,
+  "n_val_accounts": 3367,
+  "n_test_accounts": 4361,
+  "naive_mae": {
+    "val": {
+      "inflow_h1_last_mae_kc": 7785.603085963616,
+      "outflow_h1_last_mae_kc": 10201.873250290299,
+      "inflow_h1_seasonal_mae_kc": 7578.57315880221,
+      "inflow_h1_mean12_mae_kc": 6435.304561795513,
+      "inflow_h2_last_mae_kc": 7809.9228438720575,
+      "outflow_h2_last_mae_kc": 10283.595172243922,
+      "inflow_h2_seasonal_mae_kc": 7325.676983708083,
+      "inflow_h2_mean12_mae_kc": 6444.760683873465,
+      "inflow_h3_last_mae_kc": 8320.33108835638,
+      "outflow_h3_last_mae_kc": 10550.523748196629,
+      "inflow_h3_seasonal_mae_kc": 7231.077543192934,
+      "inflow_h3_mean12_mae_kc": 6785.899806760735,
+      "inflow_3m_last_mae_kc": 20792.85297864105
+    },
+    "test": {
+      "inflow_h1_last_mae_kc": 7921.073595716467,
+      "outflow_h1_last_mae_kc": 10790.09579152801,
+      "inflow_h1_seasonal_mae_kc": 7683.053701803988,
+      "inflow_h1_mean12_mae_kc": 6638.557589386244,
+      "inflow_h2_last_mae_kc": 7958.488543048014,
+      "outflow_h2_last_mae_kc": 10814.048947882002,
+      "inflow_h2_seasonal_mae_kc": 7527.003009983236,
+      "inflow_h2_mean12_mae_kc": 6626.535032443432,
+      "inflow_h3_last_mae_kc": 8440.340285735732,
+      "outflow_h3_last_mae_kc": 10994.657825205793,
+      "inflow_h3_seasonal_mae_kc": 7493.840881227013,
+      "inflow_h3_mean12_mae_kc": 6898.633642129757,
+      "inflow_3m_last_mae_kc": 21260.31819250882
+    }
+  },
+  "gold_base_schema": [
+    {
+      "column": "entity_id",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "month_num",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "month",
+      "dtype": "object",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "time_idx",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "tx_count",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "inflow_tx_count",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "outflow_tx_count",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "active_day_count",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "zero_amount_tx_count",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "tx_post_balance_min_minor",
+      "dtype": "float64",
+      "nulls": 269,
+      "null_frac": 0.0014514962822269946
+    },
+    {
+      "column": "tx_post_balance_max_minor",
+      "dtype": "float64",
+      "nulls": 269,
+      "null_frac": 0.0014514962822269946
+    },
+    {
+      "column": "tx_post_balance_mean_minor",
+      "dtype": "float64",
+      "nulls": 269,
+      "null_frac": 0.0014514962822269946
+    },
+    {
+      "column": "negative_balance_tx_count",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "last_tx_day",
+      "dtype": "float64",
+      "nulls": 269,
+      "null_frac": 0.0014514962822269946
+    },
+    {
+      "column": "gross_inflow_minor",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "gross_outflow_minor",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "net_cashflow_minor",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "max_inflow_minor",
+      "dtype": "float64",
+      "nulls": 1355,
+      "null_frac": 0.00731144038073449
+    },
+    {
+      "column": "max_outflow_minor",
+      "dtype": "float64",
+      "nulls": 13769,
+      "null_frac": 0.0742961052415743
+    },
+    {
+      "column": "unique_in_counterparties",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "unique_out_counterparties",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_credit_pension_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_credit_interest_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_credit_transfer_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_credit_cash_deposit_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_credit_other_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_household_sipo_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_loan_repayment_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_insurance_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_bank_fee_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_penalty_interest_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_card_cash_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_cash_withdrawal_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_transfer_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_other_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_credit_pension_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_credit_interest_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_credit_transfer_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_credit_cash_deposit_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_credit_other_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_household_sipo_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_loan_repayment_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_insurance_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_bank_fee_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_penalty_interest_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_card_cash_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_cash_withdrawal_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_transfer_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "cat_debit_other_count",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "open_date",
+      "dtype": "object",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "open_month_num",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "owner_birth_date",
+      "dtype": "object",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "owner_gender",
+      "dtype": "str",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "statement_frequency",
+      "dtype": "str",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "owner_region",
+      "dtype": "str",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "account_region",
+      "dtype": "str",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "same_district",
+      "dtype": "int8",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "has_disponent_snapshot",
+      "dtype": "int8",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "month_of_year",
+      "dtype": "int32",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "year",
+      "dtype": "int32",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "month_sin",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "month_cos",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "account_age_months",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "is_opening_month",
+      "dtype": "int8",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "days_in_month",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "exposure_days",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "exposure_fraction",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "owner_age_years",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "age_28_39",
+      "dtype": "int8",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "source_dataset",
+      "dtype": "str",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "loan_known",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "loan_original_amount_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "loan_contract_duration_months",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "loan_contract_payment_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "loan_age_months",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "loan_remaining_months_proxy",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "loan_not_yet_observed",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "card_active",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "card_type",
+      "dtype": "str",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "card_age_months",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "card_not_yet_issued",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "has_transaction",
+      "dtype": "int8",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "ledger_end_balance_minor",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "ever_negative_in_month",
+      "dtype": "int8",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "balance_stat_missing",
+      "dtype": "int8",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "balance_staleness_days",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "max_inflow_share",
+      "dtype": "float64",
+      "nulls": 1356,
+      "null_frac": 0.007316836277694441
+    },
+    {
+      "column": "max_outflow_share",
+      "dtype": "float64",
+      "nulls": 13769,
+      "null_frac": 0.0742961052415743
+    },
+    {
+      "column": "explicit_contractual_outflow_minor",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    }
+  ],
+  "window_schema": [
+    {
+      "column": "entity_id",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "origin_month_num",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "origin_month",
+      "dtype": "object",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "encoder_start_month_num",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "encoder_end_month_num",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "target_start_month_num",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "target_end_month_num",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "encoder_months",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "horizon_months",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "split",
+      "dtype": "object",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "age_28_39",
+      "dtype": "int8",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "owner_age_years",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "seen_entity_at_fit",
+      "dtype": "int8",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "unseen_entity_due_to_window_eligibility",
+      "dtype": "int8",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "entity_fit_slice",
+      "dtype": "str",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "availability_class",
+      "dtype": "str",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "loan_known",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "card_active",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "open_date",
+      "dtype": "object",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "open_month_num",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "expected_regular_inflow_h1",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "expected_regular_inflow_h2",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "expected_regular_inflow_h3",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "expected_fixed_outflow_h1",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "expected_fixed_outflow_h2",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "expected_fixed_outflow_h3",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_loan_remaining_h1",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_loan_remaining_h2",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_loan_remaining_h3",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_month_of_year_h1",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_month_of_year_h2",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_month_of_year_h3",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_month_sin_h1",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_month_sin_h2",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_month_sin_h3",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_month_cos_h1",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_month_cos_h2",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_month_cos_h3",
+      "dtype": "float64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_account_age_months_h1",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_account_age_months_h2",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    },
+    {
+      "column": "known_account_age_months_h3",
+      "dtype": "int64",
+      "nulls": 0,
+      "null_frac": 0.0
+    }
+  ],
+  "finished_at": "2026-08-17T23:46:04",
+  "elapsed_sec": 230.516637
+}
